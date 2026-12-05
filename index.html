@@ -532,19 +532,27 @@ lager Undervåning
     Kök.1 mot Matsal.3, start 0
     Matsal.3 tjocklek 10
 
-  rum WC1: 165 H 120 H53.13 125? H36.87 65 H 195
+  # Uppmätt 5 dec: 166 119 116 71 197. Vägg 1 är 165 så att väggen mot hallen blir 10 cm. Diagonalen
+  # är uträknad ur de raka väggarna (94 i sidled, 78 i höjdled).
+  rum WC1: 165 H 119 H50.31 122.1 H39.69 71 H 197
     WC1.1 mot Sovrum1.3, slut 0
     Sovrum1.3 tjocklek 10
 
-  rum Hall: 95 V 300 H 110 H 70 V 75 V 170 H 285 H 290 H 195 V 100 H 180 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+  # Uppmätt 5 dec (mäts om): 120 304 104 66 77 173 299 294 189 99 183 25 26 152 104 33 120 119. Går inte ihop
+  # (30 cm i sidled) och passar inte grannarna: .1 och .17 får inte plats mellan WC1 och Sovrum1, .7 når in i Matsal.
+  # Därför står de gamla måtten kvar tills vidare, utom .14 (138) och .16 (33) där Garderob1 är längre.
+  rum Hall: 95 V 300 H 110 H 70 V 75 V 170 H 285 H 290 H 195 V 100 H 180 V 25 V 25 H 138 H 120 H 33 V 95 H 120
     Hall.2 mot Sovrum1.2, start 0
     kontroll Hall.18 mot WC1.2, start 0
 
-  rum WC2: 145 H 140 H 145 H 140
+  rum WC2: 145 H 144 H 145 H 144      # uppmätt 5 dec
     WC2.4 mot Hall.10, start 10
 
-  rum Garderob1: 140 H 120 H 140 H 120
-    Garderob1.4 mot Hall.14, start 0
+  # Uppmätt 5 dec (mäts om): 173 × 143. Med 173 går den in i WC2, så bredden 140 står kvar tills vidare.
+  # Väggen mot Hall.11 är 10 cm, så Garderob1 sitter 15 cm högre än Hall.14:s början; höjden 143 räcker
+  # ner förbi Hall.14 (138, 10 cm vägg mot trapphuset nedanför Hall.15).
+  rum Garderob1: 140 H 143 H 140 H 143
+    Garderob1.4 mot Hall.14, start -15
     Garderob1.4 tjocklek 15
 
   rum GN: 55 H 160 H 55 H 160
@@ -626,10 +634,10 @@ lager Kök på Undervåning, alternativ Köket
 # allt i grunden som pekar på dem görs om här. Kombinationerna med WC2 och Sovrum3 står längre ner.
 lager Köksö på Undervåning, alternativ Köket
   rum Kök: 415 H 230 H 415 H 60 V 60 H 120 H 60 V 50
-  rum Hall: 95 V 300 H 110 H 70 V 75 V 170 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+  rum Hall: 95 V 300 H 110 H 70 V 75 V 170 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 138 H 120 H 33 V 95 H 120
     kontroll Hall.20 mot WC1.2, start 0
   WC2.4 mot Hall.12, start 10
-  Garderob1.4 mot Hall.16, start 0
+  Garderob1.4 mot Hall.16, start -15
   dörr Ytterdörr: Hall.17 start 0, 100, ut, gångjärn start
   ta bort ÖppningHallKök
   ta bort ÖppningHallMatsal
@@ -652,7 +660,7 @@ lager TaBortGN på Undervåning
 lager WC2 på Undervåning
   Hall.9 = 295
   Hall.11 = 80
-  rum WC2: 245 H 140 H 145 H 50 V 100 H 90
+  rum WC2: 245 H 144 H 145 H 54 V 100 H 90      # västra delen 90 hög: 10 cm vägg mot Garderob1
     WC2.6 mot Hall.10, start 10
   dörr DörrWC2: WC2.1 slut 50, 80, ut, gångjärn slut      # öppnad dörr skymmer öppningen mot Kök
   inredning WC2Toalett: WC2.3 slut 20, 40 x 65, toalett
@@ -709,11 +717,11 @@ lager Sovrum3_WC1 på Undervåning, alternativ Sovrum3
   rum Sovrum3: 260 H 160 H 95 V36.87 125? H36.87 65 H 235
   fönster FönsterWC1: Sovrum3.6 slut 60, 75
   dörr DörrWC1: Sovrum3.2 slut 5, 80, in, gångjärn slut      # 80 så att den går fri från sängen
-  rum Hall: 110 H 170 V 75 V 170 H 285 H 290 H 195 V 100 H 180 V 25 V 25 H 120 H 120 H 535
+  rum Hall: 110 H 170 V 75 V 170 H 285 H 290 H 195 V 100 H 180 V 25 V 25 H 138 H 120 H 553
     Hall.14 mot Sovrum1.2, start 0
-    kontroll Hall.14 mot Sovrum3.2, slut -15
+    kontroll Hall.14 mot Sovrum3.2, slut -33
   WC2.4 mot Hall.8, start 10
-  Garderob1.4 mot Hall.12, start 0
+  Garderob1.4 mot Hall.12, start -15
   dörr DörrGN: Hall.2 slut 10, 60, in, gångjärn slut, inredning
   dörr Ytterdörr: Hall.13 start 0, 100, ut, gångjärn start
   # som lager FastGarderobNere
@@ -726,7 +734,7 @@ lager Sovrum3_WC1 på Undervåning, alternativ Sovrum3
 # WC2 tillsammans med Sovrum3_WC1: Sovrum3_WC1 ritar om Hall med nya väggnummer, så WC2:s
 # ändringar görs om här (gamla Hall.9 och .11 = nya .7 och .9). Följ med om Hall ändras i Sovrum3_WC1.
 lager WC2_Sovrum3_WC1 på Sovrum3_WC1, WC2
-  rum Hall: 110 H 170 V 75 V 170 H 285 H 290 H 295 V 100 H 80 V 25 V 25 H 120 H 120 H 535
+  rum Hall: 110 H 170 V 75 V 170 H 285 H 290 H 295 V 100 H 80 V 25 V 25 H 138 H 120 H 553
   WC2.6 mot Hall.8, start 10
 
 
@@ -750,38 +758,38 @@ lager WC1 på Undervåning
   ta bort WC1Dusch
   byt namn WC1 till Garderob2
   ta bort DörrWC1
-  öppning ÖppningHallGarderob2: Garderob2.2 start 0, 120      # hela väggen mot hallen (Hall.18) är borta
+  öppning ÖppningHallGarderob2: Garderob2.2 start 0, 119      # hela väggen mot hallen (Hall.18) är borta
 
 
 # Köksö tillsammans med lager som ändrar Hall. Köksö ritar om Hall med en nisch (väggarna efter .8 får +2),
 # så de andra lagrens ändringar görs om här. Följ med om Hall ändras i Köksö, WC2 eller Sovrum3-lagren.
 lager Köksö_WC2 på Köksö, WC2
-  rum Hall: 95 V 300 H 110 H 70 V 75 V 170 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+  rum Hall: 95 V 300 H 110 H 70 V 75 V 170 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 138 H 120 H 33 V 95 H 120
   WC2.6 mot Hall.12, start 10
 
 lager Köksö_Sovrum3_Stor på Köksö, Sovrum3_Stor
-  rum Hall: 95 V 520 H 110 H 290 V 75 V 170 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+  rum Hall: 95 V 520 H 110 H 290 V 75 V 170 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 138 H 120 H 33 V 95 H 120
 
 lager Köksö_Sovrum3_90 på Köksö, Sovrum3_90
-  rum Hall: 95 V 470 H 110 H 240 V 75 V 170 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+  rum Hall: 95 V 470 H 110 H 240 V 75 V 170 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 138 H 120 H 33 V 95 H 120
 
 lager Köksö_Sovrum3_WC1 på Köksö, Sovrum3_WC1
-  rum Hall: 110 H 170 V 75 V 170 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 120 H 120 H 535
+  rum Hall: 110 H 170 V 75 V 170 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 138 H 120 H 553
     Hall.16 mot Sovrum1.2, start 0
-    kontroll Hall.16 mot Sovrum3.2, slut -15
+    kontroll Hall.16 mot Sovrum3.2, slut -33
   WC2.4 mot Hall.10, start 10
-  Garderob1.4 mot Hall.14, start 0
+  Garderob1.4 mot Hall.14, start -15
   dörr Ytterdörr: Hall.15 start 0, 100, ut, gångjärn start
   öppning ÖppningHallMatsalKök: Hall.6 slut 0, 150      # Hall.8 i Köksö heter .6 här
 
 lager Köksö_WC2_Sovrum3_Stor på Köksö_WC2, Köksö_Sovrum3_Stor
-  rum Hall: 95 V 520 H 110 H 290 V 75 V 170 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+  rum Hall: 95 V 520 H 110 H 290 V 75 V 170 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 138 H 120 H 33 V 95 H 120
 
 lager Köksö_WC2_Sovrum3_90 på Köksö_WC2, Köksö_Sovrum3_90
-  rum Hall: 95 V 470 H 110 H 240 V 75 V 170 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+  rum Hall: 95 V 470 H 110 H 240 V 75 V 170 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 138 H 120 H 33 V 95 H 120
 
 lager Köksö_WC2_Sovrum3_WC1 på Köksö_WC2, Köksö_Sovrum3_WC1, WC2_Sovrum3_WC1
-  rum Hall: 110 H 170 V 75 V 170 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 535
+  rum Hall: 110 H 170 V 75 V 170 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 138 H 120 H 553
     Hall.16 mot Sovrum1.2, start 0
   WC2.6 mot Hall.10, start 10
 
@@ -789,7 +797,7 @@ lager Köksö_WC2_Sovrum3_WC1 på Köksö_WC2, Köksö_Sovrum3_WC1, WC2_Sovrum3_
 # TaBortGN tillsammans med lager som ändrar Hall: deras hall med GN:s nedre del i hallen (väggen ner mot GN
 # och väggen upp bredvid GN 70 kortare). Gjorda med skript ur respektive lagers hall; följ med om hallen ändras.
 lager TaBortGN_Köksö på TaBortGN, Köksö
-  rum Hall: 95 V 300 H 110 H 0 V 75 V 100 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+  rum Hall: 95 V 300 H 110 H 0 V 75 V 100 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 138 H 120 H 33 V 95 H 120
 
 lager TaBortGN_Sovrum3_Stor på TaBortGN, Sovrum3_Stor
   Hall.4 = 220
@@ -798,32 +806,32 @@ lager TaBortGN_Sovrum3_90 på TaBortGN, Sovrum3_90
   Hall.4 = 170
 
 lager TaBortGN_Sovrum3_WC1 på TaBortGN, Sovrum3_WC1
-  rum Hall: 110 H 100 V 75 V 100 H 285 H 290 H 195 V 100 H 180 V 25 V 25 H 120 H 120 H 535
+  rum Hall: 110 H 100 V 75 V 100 H 285 H 290 H 195 V 100 H 180 V 25 V 25 H 138 H 120 H 553
   ta bort DörrGN
 
 lager TaBortGN_WC2_Sovrum3_WC1 på TaBortGN_Sovrum3_WC1, WC2_Sovrum3_WC1
-  rum Hall: 110 H 100 V 75 V 100 H 285 H 290 H 295 V 100 H 80 V 25 V 25 H 120 H 120 H 535
+  rum Hall: 110 H 100 V 75 V 100 H 285 H 290 H 295 V 100 H 80 V 25 V 25 H 138 H 120 H 553
 
 lager TaBortGN_Köksö_WC2 på TaBortGN_Köksö, Köksö_WC2
-  rum Hall: 95 V 300 H 110 H 0 V 75 V 100 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+  rum Hall: 95 V 300 H 110 H 0 V 75 V 100 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 138 H 120 H 33 V 95 H 120
 
 lager TaBortGN_Köksö_Sovrum3_Stor på TaBortGN_Köksö, TaBortGN_Sovrum3_Stor, Köksö_Sovrum3_Stor
-  rum Hall: 95 V 520 H 110 H 220 V 75 V 100 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+  rum Hall: 95 V 520 H 110 H 220 V 75 V 100 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 138 H 120 H 33 V 95 H 120
 
 lager TaBortGN_Köksö_Sovrum3_90 på TaBortGN_Köksö, TaBortGN_Sovrum3_90, Köksö_Sovrum3_90
-  rum Hall: 95 V 470 H 110 H 170 V 75 V 100 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+  rum Hall: 95 V 470 H 110 H 170 V 75 V 100 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 138 H 120 H 33 V 95 H 120
 
 lager TaBortGN_Köksö_Sovrum3_WC1 på TaBortGN_Köksö, TaBortGN_Sovrum3_WC1, Köksö_Sovrum3_WC1
-  rum Hall: 110 H 100 V 75 V 100 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 120 H 120 H 535
+  rum Hall: 110 H 100 V 75 V 100 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 138 H 120 H 553
 
 lager TaBortGN_Köksö_WC2_Sovrum3_Stor på TaBortGN_Köksö_WC2, TaBortGN_Köksö_Sovrum3_Stor, Köksö_WC2_Sovrum3_Stor
-  rum Hall: 95 V 520 H 110 H 220 V 75 V 100 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+  rum Hall: 95 V 520 H 110 H 220 V 75 V 100 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 138 H 120 H 33 V 95 H 120
 
 lager TaBortGN_Köksö_WC2_Sovrum3_90 på TaBortGN_Köksö_WC2, TaBortGN_Köksö_Sovrum3_90, Köksö_WC2_Sovrum3_90
-  rum Hall: 95 V 470 H 110 H 170 V 75 V 100 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+  rum Hall: 95 V 470 H 110 H 170 V 75 V 100 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 138 H 120 H 33 V 95 H 120
 
 lager TaBortGN_Köksö_WC2_Sovrum3_WC1 på TaBortGN_Köksö_WC2, TaBortGN_Köksö_Sovrum3_WC1, TaBortGN_WC2_Sovrum3_WC1, Köksö_WC2_Sovrum3_WC1
-  rum Hall: 110 H 100 V 75 V 100 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 535
+  rum Hall: 110 H 100 V 75 V 100 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 138 H 120 H 553
 
 
 lager FastGarderobNere på Undervåning
@@ -838,28 +846,28 @@ lager FastGarderobNere på Undervåning
 # Ovanvåningen är uppmätt vriden 180° (start uppe till vänster i den vridna vyn).
 # Måtten står som de mättes; hela våningen vrids och flyttas när den ritas.
 # förskjutning X Y är i cm med y nedåt, som koordinaterna i hörnet.
-lager Ovanvåning, vridning 180, förskjutning 890 1005      # Vardagsrum.9 i linje med Matsal.1; 10 cm åt höger mot schaktet nere
+lager Ovanvåning, vridning 180, förskjutning 897 948      # Vardagsrum.9 i linje med Matsal.1; trappan uppe rakt över trappan nere i sidled
 
-  rum Badrum: 340 H 240 H 140 H 95 V 50 V 60 H 150 H 205
+  # Uppmätt 5 dec: 340 242 140 106? 65 66? 145 206. Justerat så att rummet går ihop (högst 5 cm).
+  rum Badrum: 345 H 242 H 138 H 104? V 64 V 68? H 143 H 206
 
   # Fasta regler: Vardagsrum.14 (165, yttervägg) har samma x som Badrum.8; Vardagsrum.2 och .8 har samma x.
-  # Gamla vägg 11–12 (200, 165) är egentligen 145 H 115 V 55 H 165 (nya 11–14).
-  # Uppmätt: vägg 6 = 610, 9 = 270, 18 = 150, 19 = 150 och diagonalen (15) 140 i sidled, 170 i höjdled
-  # (220,2 lång, 39,5° från lodlinjen).
-  # Uträknat så att rummet går ihop: vägg 10 = 145 (så att Sovrum4 hamnar 10 cm under Badrum),
-  # vägg 11 = 135 (−10) och vägg 3 = 105 (+15). Då ligger vägg 14 5 cm från Badrum.8.
-  rum Vardagsrum: 90 H 140 V 105 H 65 V 110 H 610 H 200 V 190 H 270 H 145 V 135 H 115 V 55 H 165 H39.47 220.2 V39.47 10 H 65 V 150 H 150 V 250
+  # Uppmätt 5 dec: 96 139 93 65 113 547 197 193 268 76 147 114 47 168 217 (–) 66 162 150 252;
+  # diagonalen (15) är 139 i sidled och 170 i höjdled (219,6 lång). Vägg 16 (10) är inte uppmätt.
+  # Justerat så att rummet går ihop (högst 2 cm; vägg 5 är 114). Vägg 6 var fel uppmätt i september (610).
+  rum Vardagsrum: 96 H 140 V 93 H 65 V 114 H 549 H 197 V 194 H 267 H 76 V 147 H 113 V 47 H 167 H39.27 219.6 V39.27 10 H 66 V 161 H 150 V 251
     Vardagsrum.20 mot Badrum.2, start 0
     Vardagsrum.20 tjocklek 10
 
-  rum GU: 110 H 60 H 110 H 60          # GU.2 i linje med Vardagsrum.6
+  rum GU: 114 H 60 H 114 H 60          # GU.2 i linje med Vardagsrum.6 (lika djup som Vardagsrum.5)
     GU.4 mot Vardagsrum.4, start 0
     GU.4 tjocklek 0
     GU.3 tjocklek 5
 
-  # Diagonalen är samma vägg som Vardagsrum.15 (samma triangel, 140 × 170). Vägg 2 = 190.
-  # Vägg 4 (190?, uppmätt 180) och vägg 5 = 360 är uträknade så att rummet går ihop.
-  rum Sovrum4: 330 H 190 H39.47 220.2 H50.53 190? H 360
+  # Diagonalen är samma vägg som Vardagsrum.15 (samma triangel, 139 × 170).
+  # Uppmätt 5 dec (mäts om): ? 181 217 189 363. Vägg 1 sitter mot Badrum.7 (10 cm vägg), så vägg 2 och 5
+  # är 200 och 370; vägg 1 är uträknad (139 + 189).
+  rum Sovrum4: 328? H 200? H39.27 219.6 H50.73 189 H 370?
     Sovrum4.3 mot Vardagsrum.15, start 0
     Sovrum4.3 tjocklek 10
     kontroll Sovrum4.1 mot Badrum.7, start 0
@@ -893,12 +901,12 @@ lager Ovanvåning, vridning 180, förskjutning 890 1005      # Vardagsrum.9 i li
 
 
 
-# GU rivs. Vardagsrum.3–6 (105, 65, 110, 610) blir två väggar: 215 och 675.
+# GU rivs. Vardagsrum.3–6 (93, 65, 114, 549) blir två väggar: 207 och 614.
 # Väggarna efter blir två nummer lägre, så det som sitter på dem flyttas med.
 # Vägg 4 börjar 65 cm tidigare än gamla vägg 6, så det som mäts från dess start får +65.
 lager TaBortGU på Ovanvåning
   ta bort GU
-  rum Vardagsrum: 90 H 140 V 215 H 675 H 200 V 190 H 270 H 145 V 135 H 115 V 55 H 165 H39.47 220.2 V39.47 10 H 65 V 150 H 150 V 250
+  rum Vardagsrum: 96 H 140 V 207 H 614 H 197 V 194 H 267 H 76 V 147 H 113 V 47 H 167 H39.27 219.6 V39.27 10 H 66 V 161 H 150 V 251
     Vardagsrum.18 mot Badrum.2, start 0
     Vardagsrum.18 tjocklek 10
   Sovrum4.3 mot Vardagsrum.13, start 0
