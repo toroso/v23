@@ -640,6 +640,15 @@ lager Köksö på Undervåning, alternativ Köket
   inredning KökBänk1: Kök.1 start 90, 200 x 80, bänk, ut 20      # köksö, som bardisken i Kök men 30 bredare åt varje håll
 
 
+# GN utan nedre delen: bara delen med skjutdörren (90) är kvar, och resten blir hall.
+# Hall.4 (ner mot GN) blir 0 och Hall.6 (upp bredvid GN) 100; dörren in i GN:s nedre del försvinner.
+lager TaBortGN på Undervåning
+  rum GN: 55 H 90 H 55 H 90
+  ta bort DörrGN
+  Hall.4 = 0
+  Hall.6 = 100
+
+
 lager WC2 på Undervåning
   Hall.9 = 295
   Hall.11 = 80
@@ -773,6 +782,46 @@ lager Köksö_WC2_Sovrum3_WC1 på Köksö_WC2, Köksö_Sovrum3_WC1, WC2_Sovrum3_
   rum Hall: 110 H 170 V 75 V 170 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 535
     Hall.16 mot Sovrum1.2, start 0
   WC2.6 mot Hall.10, start 10
+
+
+# TaBortGN tillsammans med lager som ändrar Hall: deras hall med GN:s nedre del i hallen (väggen ner mot GN
+# och väggen upp bredvid GN 70 kortare). Gjorda med skript ur respektive lagers hall; följ med om hallen ändras.
+lager TaBortGN_Köksö på TaBortGN, Köksö
+  rum Hall: 95 V 300 H 110 H 0 V 75 V 100 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+
+lager TaBortGN_Sovrum3_Stor på TaBortGN, Sovrum3_Stor
+  Hall.4 = 220
+
+lager TaBortGN_Sovrum3_90 på TaBortGN, Sovrum3_90
+  Hall.4 = 170
+
+lager TaBortGN_Sovrum3_WC1 på TaBortGN, Sovrum3_WC1
+  rum Hall: 110 H 100 V 75 V 100 H 285 H 290 H 195 V 100 H 180 V 25 V 25 H 120 H 120 H 535
+  ta bort DörrGN
+
+lager TaBortGN_WC2_Sovrum3_WC1 på TaBortGN_Sovrum3_WC1, WC2_Sovrum3_WC1
+  rum Hall: 110 H 100 V 75 V 100 H 285 H 290 H 295 V 100 H 80 V 25 V 25 H 120 H 120 H 535
+
+lager TaBortGN_Köksö_WC2 på TaBortGN_Köksö, Köksö_WC2
+  rum Hall: 95 V 300 H 110 H 0 V 75 V 100 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+
+lager TaBortGN_Köksö_Sovrum3_Stor på TaBortGN_Köksö, TaBortGN_Sovrum3_Stor, Köksö_Sovrum3_Stor
+  rum Hall: 95 V 520 H 110 H 220 V 75 V 100 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+
+lager TaBortGN_Köksö_Sovrum3_90 på TaBortGN_Köksö, TaBortGN_Sovrum3_90, Köksö_Sovrum3_90
+  rum Hall: 95 V 470 H 110 H 170 V 75 V 100 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+
+lager TaBortGN_Köksö_Sovrum3_WC1 på TaBortGN_Köksö, TaBortGN_Sovrum3_WC1, Köksö_Sovrum3_WC1
+  rum Hall: 110 H 100 V 75 V 100 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 120 H 120 H 535
+
+lager TaBortGN_Köksö_WC2_Sovrum3_Stor på TaBortGN_Köksö_WC2, TaBortGN_Köksö_Sovrum3_Stor, Köksö_WC2_Sovrum3_Stor
+  rum Hall: 95 V 520 H 110 H 220 V 75 V 100 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+
+lager TaBortGN_Köksö_WC2_Sovrum3_90 på TaBortGN_Köksö_WC2, TaBortGN_Köksö_Sovrum3_90, Köksö_WC2_Sovrum3_90
+  rum Hall: 95 V 470 H 110 H 170 V 75 V 100 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+
+lager TaBortGN_Köksö_WC2_Sovrum3_WC1 på TaBortGN_Köksö_WC2, TaBortGN_Köksö_Sovrum3_WC1, TaBortGN_WC2_Sovrum3_WC1, Köksö_WC2_Sovrum3_WC1
+  rum Hall: 110 H 100 V 75 V 100 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 535
 
 
 lager FastGarderobNere på Undervåning
@@ -1163,6 +1212,7 @@ function wallPieces(rooms, thick) {
     const n = r.g.length, T = k => thick.get(`${r.name}.${k}`) ?? STD;
     for (let k = 1; k <= n; k++) {
       const [p, q] = wallOf(r.g, k), d = unit(sub(q, p)), nr = normal(d), L = len(sub(q, p));
+      if (L < 0.01) continue;                       // vägg med längd 0 (t.ex. Hall.4 i TaBortGN) ritas inte
       const t = T(k), tp = T(((k - 2) % n + n) % n + 1), tn = T(k % n + 1);
       const a = sub(p, mul(d, tp)), b = add(q, mul(d, tn));
       pieces.push([a, b, add(b, mul(nr, t)), add(a, mul(nr, t))]);
