@@ -549,9 +549,9 @@ lager Undervåning
     WC2.4 mot Hall.10, start 10
 
   # Uppmätt 5 dec (mäts om): 173 × 143. Med 173 går den in i WC2, så bredden 140 står kvar tills vidare.
-  # Väggen mot Hall.11 är 10 cm, så Garderob1 sitter 15 cm högre än Hall.14:s början; höjden 143 räcker
-  # ner förbi Hall.14 (138, 10 cm vägg mot trapphuset nedanför Hall.15).
-  rum Garderob1: 140 H 143 H 140 H 143
+  # Väggen mot Hall.11 är 10 cm, så Garderob1 sitter 15 cm högre än Hall.14:s början. Höjden är 153
+  # (uppmätt 143) så att Garderob1.3 ligger i linje med Hall.15, där ytterdörren sitter.
+  rum Garderob1: 140 H 153 H 140 H 153
     Garderob1.4 mot Hall.14, start -15
     Garderob1.4 tjocklek 15
 
@@ -580,12 +580,13 @@ lager Undervåning
   fönster FönsterSovrum1: Sovrum1.4 slut 80, 150
   fönster FönsterWC1: WC1.5 slut 20, 75
 
-  # Dörrar
-  dörr DörrMasterBedroom: MasterBedroom.3 start 10, 90, in, gångjärn start
-  dörr DörrSovrum1: Sovrum1.2 start 110, 80, in, gångjärn start
-  dörr DörrSovrum2: Sovrum2.3 start 10, 90, in, gångjärn start
-  dörr DörrWC2: WC2.4 start 55, 80, ut, gångjärn start
-  dörr DörrWC1: WC1.2 slut 5, 90, ut, gångjärn slut
+  # Dörrar. Bredd = hålet i väggen. Sovrum1 och Badrum är uppmätta (66, 5 dec); övriga innerdörrar
+  # är satta till 76 tills de är uppmätta.
+  dörr DörrMasterBedroom: MasterBedroom.3 start 10, 76, in, gångjärn start
+  dörr DörrSovrum1: Sovrum1.2 start 110, 66, in, gångjärn start
+  dörr DörrSovrum2: Sovrum2.3 start 10, 76, in, gångjärn start
+  dörr DörrWC2: WC2.4 start 55, 76, ut, gångjärn start
+  dörr DörrWC1: WC1.2 slut 5, 76, ut, gångjärn slut
 
   # Inredning (bredd längs väggen x djup in i rummet)
   inredning KökKyl: Kök.1 start 0, 60 x 60, kyl
@@ -662,7 +663,7 @@ lager WC2 på Undervåning
   Hall.11 = 80
   rum WC2: 245 H 144 H 145 H 54 V 100 H 90      # västra delen 90 hög: 10 cm vägg mot Garderob1
     WC2.6 mot Hall.10, start 10
-  dörr DörrWC2: WC2.1 slut 50, 80, ut, gångjärn slut      # öppnad dörr skymmer öppningen mot Kök
+  dörr DörrWC2: WC2.1 slut 50, 76, ut, gångjärn slut      # öppnad dörr skymmer öppningen mot Kök
   inredning WC2Toalett: WC2.3 slut 20, 40 x 65, toalett
   inredning WC2Handfat: WC2.2 start 10, 120 x 40, handfat
   inredning WC2Dusch: WC2.6 start 5, 80 x 80, dusch
@@ -677,7 +678,7 @@ lager Sovrum3_Stor på Undervåning, alternativ Sovrum3
   Hall.2 = 520
   Hall.4 = 290
   Hall.2 mot Sovrum3.2, start 0
-  dörr DörrSovrum3: Sovrum3.2 start 10, 80, in, gångjärn start
+  dörr DörrSovrum3: Sovrum3.2 start 10, 76, in, gångjärn start
 
 
 # Som Sovrum3_Stor, men Sovrum3 så låg som möjligt och MasterBedroom lika mycket större (summan är 410).
@@ -692,7 +693,7 @@ lager Sovrum3_90 på Undervåning, alternativ Sovrum3
   Hall.2 = 470
   Hall.4 = 240
   Hall.2 mot Sovrum3.2, start 0
-  dörr DörrSovrum3: Sovrum3.2 start 10, 80, in, gångjärn start
+  dörr DörrSovrum3: Sovrum3.2 start 10, 76, in, gångjärn start
 
 
 # Sovrum1 flyttas 40 uppåt och växer sedan 60 uppåt till 350 (MasterBedroom blir 320).
@@ -708,7 +709,7 @@ lager Sovrum3_WC1 på Undervåning, alternativ Sovrum3
   Sovrum1.2 = 350
   Sovrum1.4 = 350
   fönster FönsterSovrum1: Sovrum1.4 slut 180, 150
-  dörr DörrSovrum1: Sovrum1.2 start 170, 80, in, gångjärn start
+  dörr DörrSovrum1: Sovrum1.2 start 170, 66, in, gångjärn start
   # som lager WC1
   ta bort WC1Toalett
   ta bort WC1Handfat
@@ -716,7 +717,7 @@ lager Sovrum3_WC1 på Undervåning, alternativ Sovrum3
   byt namn WC1 till Sovrum3
   rum Sovrum3: 260 H 160 H 95 V36.87 125? H36.87 65 H 235
   fönster FönsterWC1: Sovrum3.6 slut 60, 75
-  dörr DörrWC1: Sovrum3.2 slut 5, 80, in, gångjärn slut      # 80 så att den går fri från sängen
+  dörr DörrWC1: Sovrum3.2 slut 5, 76, in, gångjärn slut      # 76 så att den går fri från sängen
   rum Hall: 110 H 170 V 75 V 170 H 285 H 290 H 195 V 100 H 180 V 25 V 25 H 138 H 120 H 553
     Hall.14 mot Sovrum1.2, start 0
     kontroll Hall.14 mot Sovrum3.2, slut -33
@@ -884,10 +885,11 @@ lager Ovanvåning, vridning 180, förskjutning 897 948      # Vardagsrum.9 i lin
   inredning TakfönsterV6a: Vardagsrum.6 start 100, 90 x 160, takfönster, ut -20
   inredning TakfönsterV6b: Vardagsrum.6 start 225, 90 x 160, takfönster, ut -20
 
-  # Dörrar
-  dörr DörrSovrum4: Sovrum4.3 start 10, 80, in, gångjärn start      # i den sneda väggen
-  dörr DörrBadrum: Badrum.2 start 50, 90, ut, gångjärn start
-  dörr YtterdörrUppe: Vardagsrum.2 start 20, 90, ut, gångjärn start
+  # Dörrar. Bredd = hålet i väggen. Sovrum1 och Badrum är uppmätta (66, 5 dec); övriga innerdörrar
+  # är satta till 76 tills de är uppmätta.
+  dörr DörrSovrum4: Sovrum4.3 start 10, 76, in, gångjärn start      # i den sneda väggen
+  dörr DörrBadrum: Badrum.2 start 50, 66, ut, gångjärn start
+  dörr YtterdörrUppe: Vardagsrum.2 start 20, 76, ut, gångjärn start
 
   # Badrum
   inredning BToalett: Badrum.1 slut 20, 40 x 65, toalett
