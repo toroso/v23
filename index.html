@@ -612,6 +612,34 @@ lager Undervåning
 
 
 
+lager Kök på Undervåning, alternativ Köket
+  öppning ÖppningMatsalKök: Kök.1 start 120, 295
+  inredning KökBänk1: Kök.1 start 120, 140 x 80, bänk, ut 20      # bardisk som sticker ut i Matsal
+
+
+# Köksö: kyl och frys står i en nisch i hallen (60 bakom Kök.4, sidan mot Hall.9), med vägg runt om
+# som slutar mot Hall.8. Kök.4 är bara kvar bredvid bänken längs Kök.3. Hallen är öppen mot Matsal och
+# Kök ända ner till nischen, och väggen Kök.1/Matsal.3 är borta. Bänken från lagret Kök blir en köksö,
+# 30 bredare åt varje håll.
+# Kök: .4 = biten bredvid bänken, .5–.7 = nischen (.6 = baksidan), .8 = biten mot hallen ovanför nischen.
+# Hall: .8 kortas till 160 och nischen blir .9 och .10, så hallens väggar efter .8 får nummer +2;
+# allt i grunden som pekar på dem görs om här. Kombinationerna med WC2 och Sovrum3 står längre ner.
+lager Köksö på Undervåning, alternativ Köket
+  rum Kök: 415 H 230 H 415 H 60 V 60 H 120 H 60 V 50
+  rum Hall: 95 V 300 H 110 H 70 V 75 V 170 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+    kontroll Hall.20 mot WC1.2, start 0
+  WC2.4 mot Hall.12, start 10
+  Garderob1.4 mot Hall.16, start 0
+  dörr Ytterdörr: Hall.17 start 0, 100, ut, gångjärn start
+  ta bort ÖppningHallKök
+  ta bort ÖppningHallMatsal
+  öppning ÖppningHallMatsalKök: Hall.8 slut 0, 150      # hela vägen ner till väggen runt kyl och frys
+  öppning ÖppningMatsalKök: Kök.1 start 0, 415           # hela väggen mellan kök och matsal
+  inredning KökKyl: Kök.6 start 0, 60 x 60, kyl
+  inredning KökFrys: Kök.6 start 60, 60 x 60, frys
+  inredning KökBänk1: Kök.1 start 90, 200 x 80, bänk, ut 20      # köksö, som bardisken i Kök men 30 bredare åt varje håll
+
+
 lager WC2 på Undervåning
   Hall.9 = 295
   Hall.11 = 80
@@ -714,9 +742,37 @@ lager WC1 på Undervåning
   byt namn WC1 till Garderob2
 
 
-lager Kök på Undervåning
-  öppning ÖppningMatsalKök: Kök.1 start 120, 295
-  inredning KökBänk1: Kök.1 start 120, 140 x 80, bänk, ut 20      # bardisk som sticker ut i Matsal
+# Köksö tillsammans med lager som ändrar Hall. Köksö ritar om Hall med en nisch (väggarna efter .8 får +2),
+# så de andra lagrens ändringar görs om här. Följ med om Hall ändras i Köksö, WC2 eller Sovrum3-lagren.
+lager Köksö_WC2 på Köksö, WC2
+  rum Hall: 95 V 300 H 110 H 70 V 75 V 170 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+  WC2.6 mot Hall.12, start 10
+
+lager Köksö_Sovrum3_Stor på Köksö, Sovrum3_Stor
+  rum Hall: 95 V 520 H 110 H 290 V 75 V 170 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+
+lager Köksö_Sovrum3_90 på Köksö, Sovrum3_90
+  rum Hall: 95 V 470 H 110 H 240 V 75 V 170 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+
+lager Köksö_Sovrum3_WC1 på Köksö, Sovrum3_WC1
+  rum Hall: 110 H 170 V 75 V 170 H 285 H 160 H 60 V 130 H 135 V 100 H 180 V 25 V 25 H 120 H 120 H 535
+    Hall.16 mot Sovrum1.2, start 0
+    kontroll Hall.16 mot Sovrum3.2, slut -15
+  WC2.4 mot Hall.10, start 10
+  Garderob1.4 mot Hall.14, start 0
+  dörr Ytterdörr: Hall.15 start 0, 100, ut, gångjärn start
+  öppning ÖppningHallMatsalKök: Hall.6 slut 0, 150      # Hall.8 i Köksö heter .6 här
+
+lager Köksö_WC2_Sovrum3_Stor på Köksö_WC2, Köksö_Sovrum3_Stor
+  rum Hall: 95 V 520 H 110 H 290 V 75 V 170 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+
+lager Köksö_WC2_Sovrum3_90 på Köksö_WC2, Köksö_Sovrum3_90
+  rum Hall: 95 V 470 H 110 H 240 V 75 V 170 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 15 V 95 H 120
+
+lager Köksö_WC2_Sovrum3_WC1 på Köksö_WC2, Köksö_Sovrum3_WC1, WC2_Sovrum3_WC1
+  rum Hall: 110 H 170 V 75 V 170 H 285 H 160 H 60 V 130 H 235 V 100 H 80 V 25 V 25 H 120 H 120 H 535
+    Hall.16 mot Sovrum1.2, start 0
+  WC2.6 mot Hall.10, start 10
 
 
 lager FastGarderobNere på Undervåning
